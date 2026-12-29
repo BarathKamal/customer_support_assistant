@@ -1,0 +1,7 @@
+# Phase 1 runtime dependencies for the multi-agent customer support assistant.
+crewai
+google-adk
+google-genai
+streamlit
+pydantic
+python-dotenv

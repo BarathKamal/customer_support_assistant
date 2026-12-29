@@ -1,0 +1,11 @@
+# Keep local credentials and generated Python environment files out of Git.
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.streamlit/secrets.toml
