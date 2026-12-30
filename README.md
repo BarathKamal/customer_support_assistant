@@ -88,11 +88,44 @@ Or pass a custom complaint:
 .\.venv\Scripts\python.exe -m unittest tests.test_adk_phase3 -v
 ```
 
-## Planned project phases
+## Phase 4: Streamlit integration
+
+Provides a single minimal frontend ([app.py](app.py)) to run and compare both frameworks side by side:
+
+- Text area for customer complaints (prefilled with the project brief sample).
+- Framework radio selector: `CrewAI` or `Google ADK`.
+- Lazy framework imports so the UI launches immediately.
+- Displays metrics, policy reference, recommended resolution, suggested response, and expandable JSON views for all three agent stages.
+- Surfaces validation and execution errors clearly.
+
+### Launch Streamlit UI
+
+```powershell
+.\.venv\Scripts\streamlit.exe run app.py
+```
+
+### Benchmark test cases (TC01–TC05)
+
+Run the five benchmark complaints defined in [tests/test_cases.py](tests/test_cases.py) against either framework:
+
+```powershell
+.\.venv\Scripts\python.exe -m tests.test_cases --framework CrewAI --cases TC01 TC04
+.\.venv\Scripts\python.exe -m tests.test_cases --framework "Google ADK" --cases TC01 TC04
+```
+
+### CrewAI vs Google ADK comparison
+
+| Aspect | CrewAI (`crewai_implementation/`) | Google ADK (`adk_implementation/`) |
+| --- | --- | --- |
+| Orchestration | `Crew` + `Process.sequential` | `SequentialAgent` + `sub_agents` |
+| Intermediate state | Task `context` chaining | Shared `InMemorySessionService` state (`output_key`) |
+| Tool definition | `BaseTool` subclass (`PolicySearchTool`) | Python function tool (`search_policy`) |
+| Structured output | `output_pydantic` on all 3 tasks | `output_schema` on ticket & response agents; JSON output on tool agent |
+| Shared contract | `app/config.py`, `common/schemas.py`, `data/policies.json` | `app/config.py`, `common/schemas.py`, `data/policies.json` |
+
+## Completed project phases
 
 1. Environment setup (`feature/phase-1/environment-setup`)
 2. CrewAI implementation (`feature/phase-2/crewai-implementation`)
 3. Google ADK implementation (`feature/phase-3/google-adk-implementation`)
 4. Streamlit integration (`feature/phase-4/streamlit-integration`)
-
-The project brief also specifies JSON policy data, structured output validation, tests, and setup documentation as implementation deliverables.
