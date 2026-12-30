@@ -1,0 +1,25 @@
+{
+  "delivery_delay": {
+    "policy_name": "Late Delivery Policy",
+    "conditions": [
+      "Delivery delay must be verified",
+      "Compensation depends on eligibility"
+    ],
+    "action": "Check compensation eligibility"
+  },
+  "damaged_product": {
+    "policy_name": "Damaged Product Policy",
+    "conditions": [
+      "Customer must provide damage evidence",
+      "Order details must be verified"
+    ],
+    "action": "Initiate damage verification"
+  },
+  "refund": {
+    "policy_name": "Refund Policy",
+    "conditions": [
+      "Refund eligibility depends on order status"
+    ],
+    "action": "Verify refund eligibility"
+  }
+}

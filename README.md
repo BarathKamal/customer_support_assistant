@@ -21,12 +21,43 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set `GOOGLE_API_KEY` in `.env` before running a Gemini-backed workflow. `GEMINI_MODEL` defaults to `gemini-2.5-flash` so both CrewAI and Google ADK use the same Gemini model. `.env` is excluded from Git; do not commit real credentials.
+Set `GOOGLE_API_KEY` in `.env` before running a Gemini-backed workflow. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` so both CrewAI and Google ADK use the same Gemini model. `.env` is excluded from Git; do not commit real credentials.
 
 ### Verify environment
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.config
+```
+
+## Phase 2: CrewAI implementation
+
+Implements the three-agent sequential workflow using CrewAI with Google Gemini (`gemini-3.5-flash-lite` via CrewAI's native Gemini provider):
+
+- [data/policies.json](data/policies.json) — company policy dataset (`delivery_delay`, `damaged_product`, `refund`).
+- [common/schemas.py](common/schemas.py) — shared Pydantic schemas (`TicketAnalysis`, `PolicyResearchResult`, `SupportReport`, `WorkflowResult`).
+- [crewai_implementation/tools.py](crewai_implementation/tools.py) — custom `PolicySearchTool` backed by `data/policies.json` (handles missing policies honestly without inventing eligibility).
+- [crewai_implementation/agents.py](crewai_implementation/agents.py) — Ticket Analysis, Policy Research, and Response Generation agents.
+- [crewai_implementation/tasks.py](crewai_implementation/tasks.py) — sequentially chained tasks with `context` and `output_pydantic`.
+- [crewai_implementation/crew.py](crewai_implementation/crew.py) — `Process.sequential` Crew orchestration and CLI entrypoint.
+
+### Run CrewAI CLI
+
+Ensure `GOOGLE_API_KEY` is set in `.env`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m crewai_implementation.crew
+```
+
+Or pass a custom complaint:
+
+```powershell
+.\.venv\Scripts\python.exe -m crewai_implementation.crew --complaint "An item is missing from my order."
+```
+
+### Run Phase 2 unit tests
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 ## Planned project phases
