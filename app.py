@@ -64,7 +64,24 @@ def render_workflow_result(result: WorkflowResult) -> None:
     report = result.final_report
     st.subheader(f"Result ({result.framework} — `{result.model}`)")
 
-    col1, col2, col3, col4 = st.columns(4)
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stMetricLabel"] p {
+            font-size: 0.85rem;
+        }
+        div[data-testid="stMetricValue"] {
+            font-size: 1.1rem;
+            line-height: 1.3;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    col1, col2, col3, col4 = st.columns([1.8, 1, 1, 0.9])
     col1.metric("Issue Category", report.issue_category)
     col2.metric("Sentiment", report.sentiment)
     col3.metric("Priority", report.priority)
