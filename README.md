@@ -60,6 +60,34 @@ Or pass a custom complaint:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
+## Phase 3: Google ADK implementation
+
+Implements the same three-agent sequential workflow independently using Google ADK (`SequentialAgent` + shared `InMemorySessionService` state) and the exact same Gemini model (`gemini-3.5-flash-lite`), policy data, and Pydantic schemas:
+
+- [adk_implementation/tools.py](adk_implementation/tools.py) — independent `search_policy` function tool backed by `data/policies.json` (handles missing policies honestly without inventing eligibility).
+- [adk_implementation/agent.py](adk_implementation/agent.py) — `ticket_analysis_agent`, `policy_research_agent`, `response_generation_agent`, deterministic `SequentialAgent` `root_agent`, and CLI entrypoint.
+- [tests/test_adk_phase3.py](tests/test_adk_phase3.py) — unit tests for ADK policy lookup, `SequentialAgent` hierarchy, state parsing, and mocked async runner execution.
+
+### Run Google ADK CLI
+
+Ensure `GOOGLE_API_KEY` is set in `.env`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m adk_implementation.agent
+```
+
+Or pass a custom complaint:
+
+```powershell
+.\.venv\Scripts\python.exe -m adk_implementation.agent --complaint "An item is missing from my order."
+```
+
+### Run Phase 3 unit tests
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_adk_phase3 -v
+```
+
 ## Planned project phases
 
 1. Environment setup (`feature/phase-1/environment-setup`)
